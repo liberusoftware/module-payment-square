@@ -84,9 +84,10 @@ it('never reports a healthy connection, even with credentials', function (array 
     'live credentials' => [['api_key' => 'live_key', 'secret' => 'live_secret'], false],
 ]);
 
+// Some contracts are newer than the oldest payment-contracts release this supports.
 it('implements no operation, so payments, refunds and webhooks are refused', function (string $contract) {
     expect(new SquarePaymentAdapter())->not->toBeInstanceOf($contract);
-})->with([
+})->with(array_values(array_filter([
     PaymentIntentServiceContract::class,
     PaymentCaptureAndRefundContract::class,
     MerchantWebhookVerifierContract::class,
@@ -95,7 +96,7 @@ it('implements no operation, so payments, refunds and webhooks are refused', fun
     PayoutAndSettlementReconcilerContract::class,
     POSHardwareTerminalContract::class,
     OutboundPaymentAdapterContract::class,
-]);
+], interface_exists(...))));
 
 it('implements only the base adapter contract', function () {
     expect(array_values(class_implements(SquarePaymentAdapter::class)))->toBe([PaymentGatewayAdapterContract::class]);
