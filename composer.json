@@ -18,11 +18,6 @@
   "extra": {
     "liberu": {
       "name": "payment-square"
-    },
-    "laravel": {
-      "providers": [
-        "Liberu\\Payment\\Square\\SquarePaymentServiceProvider"
-      ]
     }
   },
   "require-dev": {
