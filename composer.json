@@ -1,6 +1,6 @@
 {
   "name": "liberusoftware/payment-square",
-  "description": "Unified Square merchant payment adapter implementing liberusoftware/payment-contracts.",
+  "description": "Square adapter that is not available: it does not call the Square API and claims no payment capability.",
   "version": "1.0.0",
   "type": "liberu-module",
   "license": "MIT",

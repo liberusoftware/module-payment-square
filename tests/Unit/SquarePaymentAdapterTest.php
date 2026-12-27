@@ -100,3 +100,11 @@ it('implements no operation, so payments, refunds and webhooks are refused', fun
 it('implements only the base adapter contract', function () {
     expect(array_values(class_implements(SquarePaymentAdapter::class)))->toBe([PaymentGatewayAdapterContract::class]);
 });
+
+it('advertises no capability in its manifest', function () {
+    $manifest = json_decode((string) file_get_contents(dirname(__DIR__, 2).'/module.json'), true, flags: JSON_THROW_ON_ERROR);
+
+    expect($manifest['capabilities'])->toBe([])
+        ->and($manifest['default_enabled'])->toBeFalse()
+        ->and($manifest['features'])->toBe(['Unavailable: no payment capability until the Square API is implemented']);
+});
